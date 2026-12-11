@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import type { Producto } from '../types';
 
-const API_URL = 'http://localhost:3000/productos';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/productos';
 
 interface FormularioProductoProps {
   onCreado: (producto: Producto) => void;

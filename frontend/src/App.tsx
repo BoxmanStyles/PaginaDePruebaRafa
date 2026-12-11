@@ -6,7 +6,7 @@ import FormularioProducto from './components/FormularioProducto';
 import Catalogo from './components/Catalogo';
 import './App.css';
 
-const API_URL = 'http://localhost:3000/productos';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/productos';
 
 function App() {
   const [productos, setProductos] = useState<Producto[]>([]);
