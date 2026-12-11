@@ -1,17 +1,17 @@
 <?php
-// ---------- Configuracion de la conexion (PostgreSQL / filess.io) ----------
-$host = 'gcuf3n.h.filess.io';
-$port = 5434;
-$db   = 'Domus_incomemeal';
-$user = 'Domus_incomemeal';
-$pass = 'd26782f4044c8cbd21164354fd4c59e56eaf2ba6';
+// ---------- Configuracion de la conexion (PostgreSQL / Neon) ----------
+$host = 'ep-quiet-hill-bdm4t8c8-pooler.c-8.us-east-2.aws.neon.tech';
+$port = 5432;
+$db   = 'neondb';
+$user = 'neondb_owner';
+$pass = 'npg_vybSYZta01du';
 
 $mensaje = '';
 $error   = '';
 
 try {
     $pdo = new PDO(
-        "pgsql:host=$host;port=$port;dbname=$db",
+        "pgsql:host=$host;port=$port;dbname=$db;sslmode=require",
         $user,
         $pass,
         [
@@ -24,8 +24,8 @@ try {
 }
 
 // ---------- Preparar el esquema y la tabla si no existen ----------
-// En filess.io el search_path apunta al esquema con el nombre del usuario,
-// asi que lo creamos antes de la tabla para evitar el error "no schema selected".
+// El search_path apunta al esquema con el nombre del usuario; lo creamos
+// antes de la tabla para que los contactos queden separados de otras tablas.
 $pdo->exec('CREATE SCHEMA IF NOT EXISTS "' . $user . '"');
 $pdo->exec(
     'CREATE TABLE IF NOT EXISTS contactos (
