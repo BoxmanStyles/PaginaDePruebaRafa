@@ -1,75 +1,39 @@
-# React + TypeScript + Vite
+# Proyect Rafaelina
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto combinado de desarrollo web. Reúne un backend, un frontend y una
+página PHP independiente.
 
-Currently, two official plugins are available:
+## Estructura
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **backend/** — API REST con **NestJS** (estructura por capas) conectada a
+  **PostgreSQL (Neon)**. CRUD de productos (GET/POST/PUT/PATCH/DELETE).
+- **frontend/** — Aplicación **React + Vite + TypeScript**: hero multimedia,
+  búsqueda reactiva, formulario validado y catálogo en vivo que consume el backend.
+- **index.php** — Formulario de contactos en **PHP** conectado a una base
+  **PostgreSQL (filess.io)**. Crea el esquema y la tabla si no existen.
 
-## React Compiler
+## Cómo correrlo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Backend (NestJS)
+```bash
+cd backend
+npm install
+npm run start:dev      # http://localhost:3000/productos
+```
+Requiere un archivo `backend/.env` con `DATABASE_URL` (no incluido en el repo).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### Frontend (React)
+```bash
+cd frontend
+npm install
+npm run dev            # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### index.php (PHP)
+Requiere PHP con la extensión `pdo_pgsql` activada.
+```bash
+php -S localhost:8000
 ```
+
+## Notas
+- `node_modules/`, `dist/` y los archivos `.env` están excluidos del repositorio.

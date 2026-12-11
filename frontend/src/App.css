@@ -1,0 +1,237 @@
+/* Mobile-first: estilos base para pantallas pequenas */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.hero-video,
+.hero-imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-imagen {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero-imagen.visible {
+  opacity: 1;
+}
+
+/* Gradiente de izquierda a derecha sobre el video */
+.hero-gradiente {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    to right,
+    rgba(20, 15, 35, 0.85) 0%,
+    rgba(20, 15, 35, 0.5) 45%,
+    rgba(20, 15, 35, 0) 75%
+  );
+}
+
+.hero-texto {
+  color: #ffffff;
+  padding: 0 24px;
+  max-width: 520px;
+}
+
+/* Criterio 2: microanimacion con transform y opacity (compuestas por GPU, 60 FPS) */
+.hero-titulo {
+  font-size: 30px;
+  margin-bottom: 10px;
+  animation: aparecer 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-desc {
+  font-size: 16px;
+  line-height: 1.4;
+  animation: aparecer 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-controles {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.hero-controles button {
+  padding: 9px 14px;
+  font-size: 14px;
+  color: #142d4e;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hero-controles button:hover {
+  background-color: #ffffff;
+}
+
+.contenido {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.contenido h2 {
+  color: #142d4e;
+  margin: 24px 0 12px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #334155;
+}
+
+.formulario input {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.formulario button {
+  padding: 11px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #142d4e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.formulario button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.mensaje {
+  font-size: 13.5px;
+  color: #0e7490;
+}
+
+.aviso {
+  color: #475569;
+}
+
+.aviso-error {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.tarjeta h3 {
+  font-size: 16px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.precio {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0e7490;
+}
+
+/* Pantallas mas grandes: el catalogo pasa a varias columnas */
+@media (min-width: 600px) {
+  .hero-titulo {
+    font-size: 40px;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .hero-titulo,
+  .hero-desc {
+    animation: none;
+  }
+  .hero-imagen {
+    transition: none;
+  }
+}
+
+/* Buscador reactivo del catalogo */
+.buscador {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.buscador:focus {
+  outline: 2px solid #38bdf8;
+  border-color: #38bdf8;
+}
+
+/* Boton de eliminar en cada tarjeta */
+.btn-eliminar {
+  margin-top: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: #ffffff;
+  background-color: #dc2626;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-eliminar:hover {
+  background-color: #b91c1c;
+}
